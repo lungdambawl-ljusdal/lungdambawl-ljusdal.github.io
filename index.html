@@ -165,30 +165,54 @@
       .toggle input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(233,185,73,.5); }
       .toggle input:disabled { cursor: default; }
 
-      /* Ta bort dragna nummer? Ja/Nej */
-      .remove-choice {
-        margin-top: 20px;
+      /* Val efter varje dragning */
+      .per-draw-note {
+        margin: 18px 0 0;
         background: rgba(0,0,0,.22);
         border: 1px solid rgba(233,185,73,.35);
         border-radius: 16px;
-        padding: 16px;
-        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+        padding: 14px 16px;
+        color: var(--cream-dim); font-weight: 600;
       }
-      .remove-label { font-weight: 800; font-size: 1.05rem; }
-      .segmented {
-        display: inline-flex; overflow: hidden;
-        border: 1.5px solid rgba(253,246,227,.3); border-radius: 999px;
-        background: rgba(0,0,0,.28);
+      .per-draw-note strong { color: var(--cream); }
+      .decision {
+        margin-top: 26px;
+        background: rgba(233,185,73,.13);
+        border: 2px solid var(--gold);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 18px 40px rgba(0,0,0,.35);
       }
-      .segmented button {
-        min-width: 78px; min-height: 46px; padding: 10px 22px;
-        border: 0; background: transparent; color: var(--cream);
-        font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+      .decision:focus { outline: none; box-shadow: 0 0 0 3px rgba(233,185,73,.45), 0 18px 40px rgba(0,0,0,.35); }
+      .decision-question {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(1.45rem, 4.5vw, 1.9rem); line-height: 1.2;
       }
-      .segmented button + button { border-left: 1.5px solid rgba(253,246,227,.18); }
-      .segmented button.active { background: var(--gold); color: #3a2a05; }
-      .segmented button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
-      .remove-help { flex-basis: 100%; margin: 0; color: var(--cream-dim); font-weight: 600; }
+      .decision-numbers { margin: 10px 0 0; color: var(--cream-dim); font-weight: 700; }
+      .decision-numbers strong { color: var(--gold-soft); font-size: 1.15rem; }
+      .decision-buttons {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px;
+      }
+      .decision-btn {
+        flex: 1 1 180px; max-width: 260px; min-height: 58px;
+        padding: 13px 20px; border-radius: 14px; cursor: pointer;
+        font: inherit; font-weight: 800; font-size: 1.12rem;
+      }
+      .decision-btn.yes {
+        border: 0; color: #fff8e7;
+        background: linear-gradient(180deg, var(--red-bright), var(--red));
+        box-shadow: 0 8px 22px rgba(193,39,45,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      }
+      .decision-btn.no {
+        border: 2px solid rgba(110,231,160,.75); color: #c9f5d9;
+        background: rgba(20,80,58,.55);
+      }
+      .decision-btn:hover { filter: brightness(1.1); }
+      .decision-btn:active { transform: translateY(1px); }
+      .decision-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .decision-help { margin: 14px 0 0; color: var(--cream-dim); font-weight: 600; font-size: .95rem; }
+      .history .decision-status { color: var(--gold-soft); font-weight: 800; }
 
       /* Poolstatus */
       .pool-status {
@@ -232,10 +256,8 @@
         background: rgba(233,185,73,.16); border: 1px solid rgba(233,185,73,.55);
         color: #ffe9b0; border-radius: 12px; padding: 11px 15px; font-weight: 700;
       }
-      .toggle.disabled { opacity: .55; cursor: default; }
-      .toggle-note { font-size: .85rem; color: var(--cream-dim); font-weight: 600; }
       .preset:disabled, .stepper button:disabled,
-      .segmented button:disabled, .reset-btn:disabled { opacity: .55; cursor: default; }
+      .reset-btn:disabled, .action-btn:disabled { opacity: .55; cursor: default; }
       .stepper input:disabled { -webkit-text-fill-color: var(--cream); opacity: .7; }
 
       .error {
@@ -256,7 +278,7 @@
       }
       .draw-btn:hover { filter: brightness(1.07); }
       .draw-btn:active { transform: translateY(2px) scale(.995); }
-      .draw-btn:disabled { opacity: .65; cursor: wait; }
+      .draw-btn:disabled { opacity: .65; cursor: default; }
       .draw-btn:focus-visible, .preset:focus-visible, .stepper button:focus-visible,
       .action-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
@@ -372,7 +394,7 @@
       <header>
         <span class="year-badge">★ 2026 ★</span>
         <h1>Lungdambawl <span class="place">– Ljusdal</span><br />Lungdambawl letsong ki khekna</h1>
-        <p class="subtitle">Dra <strong>slumpmässiga nummer</strong> till julklappsutbytet — välj antal, intervall och om dragna nummer ska tas bort, och låt julkulorna avgöra.</p>
+        <p class="subtitle">Dra <strong>slumpmässiga nummer</strong> till julklappsutbytet — välj antal och intervall, och bestäm efter varje dragning om numret ska tas bort eller behållas.</p>
       </header>
 
       <section class="panel" aria-label="Inställningar för dragningen">
@@ -411,14 +433,7 @@
           <button type="button" class="preset" data-range="1:1000">1–1000</button>
         </div>
 
-        <div class="remove-choice">
-          <span class="remove-label" id="removeLabel">Ska det dragna numret tas bort?</span>
-          <div class="segmented" role="group" aria-labelledby="removeLabel">
-            <button type="button" id="removeYes" class="active" aria-pressed="true">Ja</button>
-            <button type="button" id="removeNo" aria-pressed="false">Nej</button>
-          </div>
-          <p class="remove-help" id="removeHelp">Ja: det dragna numret tas bort ur poolen och kan inte komma igen — förrän du återställer alla nummer.</p>
-        </div>
+        <p class="per-draw-note"><strong>Efter varje dragning väljer du själv:</strong> ska det dragna numret tas bort eller behållas? Valet gäller bara den dragningen — nästa gång får du välja på nytt.</p>
 
         <div class="pool-status" id="poolStatus">
           <div class="pool-row">
@@ -433,10 +448,9 @@
         <p class="pool-notice" id="poolNotice" role="status" hidden></p>
 
         <div class="toggles">
-          <label class="toggle" id="uniqueLabel">
+          <label class="toggle">
             <input type="checkbox" id="unique" checked />
             Unika nummer (inga upprepningar)
-            <span class="toggle-note" id="uniqueNote" hidden>— alltid på när dragna nummer tas bort</span>
           </label>
           <label class="toggle">
             <input type="checkbox" id="sorted" />
@@ -463,6 +477,15 @@
         </div>
         <div class="baubles" id="baubles"></div>
         <p class="summary" id="summary" hidden></p>
+        <div class="decision" id="decision" tabindex="-1" role="group" aria-labelledby="decisionQuestion" hidden>
+          <p class="decision-question" id="decisionQuestion">Ska det dragna numret tas bort?</p>
+          <p class="decision-numbers" id="decisionNumbers"></p>
+          <div class="decision-buttons">
+            <button type="button" class="decision-btn yes" id="decisionYes">Ja, ta bort</button>
+            <button type="button" class="decision-btn no" id="decisionNo">Nej, behåll</button>
+          </div>
+          <p class="decision-help" id="decisionHelp">Välj för den här dragningen innan du drar nästa nummer.</p>
+        </div>
         <p class="sr-only" id="liveResult" aria-live="polite"></p>
       </section>
 
@@ -557,22 +580,23 @@
 
         var currentResults = [];
         var drawing = false;
+        var pendingDecision = null; // { results, min, max, historyStatusEl } — väntar på Ja/Nej för senaste dragningen
 
         /* ---------- Pool: borttagna nummer ---------- */
-        var removeYesBtn = document.getElementById("removeYes");
-        var removeNoBtn = document.getElementById("removeNo");
-        var removeHelpEl = document.getElementById("removeHelp");
+        var decisionEl = document.getElementById("decision");
+        var decisionQuestionEl = document.getElementById("decisionQuestion");
+        var decisionNumbersEl = document.getElementById("decisionNumbers");
+        var decisionHelpEl = document.getElementById("decisionHelp");
+        var decisionYesBtn = document.getElementById("decisionYes");
+        var decisionNoBtn = document.getElementById("decisionNo");
+        var clearBtn = document.getElementById("clearBtn");
         var poolStatusEl = document.getElementById("poolStatus");
         var poolTextEl = document.getElementById("poolText");
         var removedWrapEl = document.getElementById("removedWrap");
         var removedChipsEl = document.getElementById("removedChips");
         var resetPoolBtn = document.getElementById("resetPool");
         var poolNoticeEl = document.getElementById("poolNotice");
-        var uniqueLabel = document.getElementById("uniqueLabel");
-        var uniqueNote = document.getElementById("uniqueNote");
         var removed = new Set();
-        var removeMode = false; // slås på (Ja) vid start nedan
-        var prevUnique = true;
         var poolMin = readInt(minEl, 1);
         var poolMax = readInt(maxEl, 100);
         if (poolMin > poolMax) { var poolTmp = poolMin; poolMin = poolMax; poolMax = poolTmp; }
@@ -629,31 +653,28 @@
           do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
           return min + (buf[0] % range);
         }
-        function drawNumbers(count, min, max, unique) {
+        function remainingPool(min, max) {
+          var pool = [];
+          for (var v = min; v <= max; v++) {
+            if (!removed.has(v)) pool.push(v);
+          }
+          return pool;
+        }
+        /* Drar alltid ur poolen, dvs. nummer som tagits bort vid tidigare
+           dragningar kan inte komma igen förrän de läggs tillbaka. */
+        function drawFromPool(count, min, max, unique) {
+          var pool = remainingPool(min, max);
           var out = [];
           if (unique) {
-            var pool = [];
-            for (var v = min; v <= max; v++) pool.push(v);
             for (var i = 0; i < count; i++) {
               var j = randInt(i, pool.length - 1);
               var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
               out.push(pool[i]);
             }
           } else {
-            for (var k = 0; k < count; k++) out.push(randInt(min, max));
-          }
-          return out;
-        }
-        function drawFromPool(count, min, max) {
-          var pool = [];
-          for (var v = min; v <= max; v++) {
-            if (!removed.has(v)) pool.push(v);
-          }
-          var out = [];
-          for (var i = 0; i < count; i++) {
-            var j = randInt(i, pool.length - 1);
-            var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-            out.push(pool[i]);
+            for (var k = 0; k < count; k++) {
+              out.push(pool[randInt(0, pool.length - 1)]);
+            }
           }
           return out;
         }
@@ -708,52 +729,23 @@
           renderPool();
         }
 
-        function setRemoveMode(on) {
-          if (on && !removeMode) prevUnique = uniqueEl.checked;
-          removeMode = on;
-          removeYesBtn.classList.toggle("active", on);
-          removeNoBtn.classList.toggle("active", !on);
-          removeYesBtn.setAttribute("aria-pressed", on ? "true" : "false");
-          removeNoBtn.setAttribute("aria-pressed", on ? "false" : "true");
-          removeHelpEl.textContent = on
-            ? "Ja: det dragna numret tas bort ur poolen och kan inte komma igen — förrän du återställer alla nummer."
-            : "Nej: det dragna numret stannar kvar i poolen och kan komma igen vid nästa dragning.";
-          uniqueEl.checked = on ? true : prevUnique;
-          uniqueEl.disabled = on || drawing;
-          uniqueLabel.classList.toggle("disabled", on);
-          uniqueNote.hidden = !on;
-          hideError();
-          renderPool();
-        }
-        removeYesBtn.addEventListener("click", function () { if (!drawing) setRemoveMode(true); });
-        removeNoBtn.addEventListener("click", function () { if (!drawing) setRemoveMode(false); });
-
         function setControlsDisabled(disabled) {
-          [countEl, minEl, maxEl, sortedEl, removeYesBtn, removeNoBtn, resetPoolBtn].forEach(function (el) {
+          [countEl, minEl, maxEl, uniqueEl, sortedEl, resetPoolBtn, clearBtn].forEach(function (el) {
             el.disabled = disabled;
           });
           stepperBtns.forEach(function (btn) { btn.disabled = disabled; });
           presetBtns.forEach(function (btn) { btn.disabled = disabled; });
-          uniqueEl.disabled = disabled || removeMode;
         }
 
         function renderPool() {
           var total = poolMax - poolMin + 1;
           var removedCount = removed.size;
           var remaining = total - removedCount;
-          var show = removeMode || removedCount > 0;
-          poolStatusEl.hidden = !show;
-          if (!show) return;
-          if (removeMode) {
-            poolTextEl.innerHTML = remaining > 0
-              ? "Kvar att dra: <strong>" + remaining + "</strong> av " + total + " nummer" +
-                (removedCount > 0 ? " · <strong>" + removedCount + "</strong> borttagna" : "")
-              : "<strong>Alla " + total + " nummer är dragna!</strong> Återställ poolen för att kunna dra igen.";
-          } else {
-            poolTextEl.innerHTML = "Du har valt <strong>Nej</strong> — samma nummer kan dras igen. " +
-              "<strong>" + removedCount + "</strong> nummer är ändå markerade som borttagna " +
-              "och utesluts igen om du väljer <strong>Ja</strong>.";
-          }
+          poolStatusEl.hidden = false;
+          poolTextEl.innerHTML = remaining > 0
+            ? "Kvar att dra: <strong>" + remaining + "</strong> av " + total + " nummer" +
+              (removedCount > 0 ? " · <strong>" + removedCount + "</strong> borttagna" : "")
+            : "<strong>Alla " + total + " nummer är borttagna!</strong> Återställ poolen för att kunna dra igen.";
           removedChipsEl.innerHTML = "";
           var sortedRemoved = [];
           removed.forEach(function (n) { sortedRemoved.push(n); });
@@ -766,7 +758,7 @@
             chip.setAttribute("aria-label", "Lägg tillbaka nummer " + n + " i poolen");
             chip.title = "Lägg tillbaka nummer " + n;
             chip.addEventListener("click", function () {
-              if (drawing) return;
+              if (drawing || pendingDecision) return;
               removed.delete(n);
               hideNotice();
               renderPool();
@@ -778,54 +770,110 @@
         }
 
         resetPoolBtn.addEventListener("click", function () {
-          if (drawing || removed.size === 0) return;
+          if (drawing || pendingDecision || removed.size === 0) return;
           removed.clear();
           renderPool();
           showNotice("Alla nummer är tillbaka i poolen — nu kan de dras igen.");
         });
 
-        function finishDraw(results, min, max, wasRemoveMode) {
+        function summaryText(results, min, max, suffix) {
+          return "<strong>" + results.length + "</strong> nummer " +
+            (results.length === 1 ? "draget" : "dragna") +
+            " ur intervallet <strong>" + min + "–" + max + "</strong>: " +
+            results.join(", ") + suffix;
+        }
+
+        /* Efter varje dragning: fråga för just den dragningen.
+           Ingenting tas bort eller behålls förrän användaren valt,
+           och nästa dragning är låst tills valet är gjort. */
+        function finishDraw(results, min, max) {
           currentResults = results;
           drawing = false;
-          drawBtn.disabled = false;
-          setControlsDisabled(false);
-          drawBtn.innerHTML = "🎄 &nbsp;Dra igen";
-          if (wasRemoveMode) {
-            results.forEach(function (n) { removed.add(n); });
-          }
-          var remainingAfter = (max - min + 1) - removed.size;
           actionsEl.hidden = false;
           summaryEl.hidden = false;
-          summaryEl.innerHTML =
-            "<strong>" + results.length + "</strong> " +
-            (results.length === 1 ? "nummer" : "nummer") +
-            " dragna ur intervallet <strong>" + min + "–" + max + "</strong>: " +
-            results.join(", ") +
-            (wasRemoveMode
-              ? (remainingAfter > 0
-                  ? " · <strong>" + remainingAfter + "</strong> nummer kvar i poolen"
-                  : " · <strong>Alla nummer är nu dragna!</strong>")
-              : "");
-          liveEl.textContent = "Dragna nummer: " + results.join(", ") +
-            (wasRemoveMode ? ". " + remainingAfter + " nummer kvar i poolen." : "");
-          renderPool();
+          summaryEl.innerHTML = summaryText(results, min, max,
+            " · <strong>Välj nedan om " +
+            (results.length === 1 ? "numret ska tas bort eller behållas." : "numren ska tas bort eller behållas.") +
+            "</strong>");
 
           var li = document.createElement("li");
           var nums = document.createElement("span");
           nums.textContent = results.join(", ");
+          var status = document.createElement("span");
+          status.className = "decision-status";
+          status.textContent = "väntar på val…";
           var when = document.createElement("span");
           when.className = "when";
           var now = new Date();
           when.textContent = now.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
             " · " + min + "–" + max;
           li.appendChild(nums);
+          li.appendChild(status);
           li.appendChild(when);
           historyList.insertBefore(li, historyList.firstChild);
           historyWrap.hidden = false;
+
+          pendingDecision = { results: results, min: min, max: max, historyStatusEl: status };
+
+          var single = results.length === 1;
+          decisionQuestionEl.textContent = single
+            ? "Ska det dragna numret tas bort?"
+            : "Ska de dragna numren tas bort?";
+          decisionNumbersEl.innerHTML = (single ? "Draget nummer: " : "Dragna nummer: ") +
+            "<strong>" + results.join(", ") + "</strong>";
+          decisionHelpEl.textContent = single
+            ? "Ja, ta bort: numret tas bort ur poolen och kan inte komma igen förrän du lägger tillbaka det. Nej, behåll: numret stannar kvar och kan dras igen. Valet gäller bara den här dragningen."
+            : "Ja, ta bort: numren tas bort ur poolen och kan inte komma igen förrän du lägger tillbaka dem. Nej, behåll: numren stannar kvar och kan dras igen. Valet gäller bara den här dragningen.";
+          decisionEl.hidden = false;
+
+          /* Lås nästa dragning (och inställningarna) tills valet är gjort */
+          setControlsDisabled(true);
+          drawBtn.disabled = true;
+          drawBtn.textContent = "Välj först: ta bort eller behåll";
+          renderPool();
+          liveEl.textContent = "Dragna nummer: " + results.join(", ") + ". " +
+            decisionQuestionEl.textContent + " Välj Ja, ta bort eller Nej, behåll innan nästa dragning.";
+          decisionEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+          decisionEl.focus({ preventScroll: true });
         }
 
+        function decide(removeDrawn) {
+          if (!pendingDecision) return;
+          var pending = pendingDecision;
+          pendingDecision = null;
+          var results = pending.results;
+          var single = results.length === 1;
+          if (removeDrawn) {
+            results.forEach(function (n) { removed.add(n); });
+          }
+          var remainingAfter = (pending.max - pending.min + 1) - removed.size;
+          decisionEl.hidden = true;
+          setControlsDisabled(false);
+          drawBtn.disabled = false;
+          drawBtn.innerHTML = "🎄 &nbsp;Dra igen";
+          summaryEl.innerHTML = summaryText(results, pending.min, pending.max,
+            removeDrawn
+              ? " · " + (single ? "Numret är borttaget" : "Numren är borttagna") +
+                (remainingAfter > 0
+                  ? " · <strong>" + remainingAfter + "</strong> nummer kvar i poolen"
+                  : " · <strong>Alla nummer är nu borttagna!</strong> Återställ poolen för att dra igen.")
+              : " · " + (single ? "Numret behålls" : "Numren behålls") +
+                " i poolen och kan dras igen · <strong>" + remainingAfter + "</strong> nummer kvar i poolen");
+          pending.historyStatusEl.textContent = removeDrawn
+            ? (single ? "togs bort" : "togs bort")
+            : (single ? "behölls" : "behölls");
+          liveEl.textContent = (removeDrawn
+            ? (single ? "Numret " : "Numren ") + results.join(", ") + " togs bort. "
+            : (single ? "Numret " : "Numren ") + results.join(", ") + " behålls i poolen. ") +
+            remainingAfter + " nummer kvar i poolen.";
+          renderPool();
+          drawBtn.focus({ preventScroll: true });
+        }
+        decisionYesBtn.addEventListener("click", function () { decide(true); });
+        decisionNoBtn.addEventListener("click", function () { decide(false); });
+
         drawBtn.addEventListener("click", function () {
-          if (drawing) return;
+          if (drawing || pendingDecision) return;
           hideError();
           var count = readInt(countEl, NaN);
           var min = readInt(minEl, NaN);
@@ -840,26 +888,21 @@
           }
           var rangeSize = max - min + 1;
           if (rangeSize > 1000000) { showError("Intervallet är för stort (max 1 000 000 tal)."); return; }
-          if (removeMode) {
-            var remainingNow = rangeSize - removed.size;
-            if (remainingNow <= 0) {
-              showError("Alla nummer i intervallet " + min + "–" + max + " är redan dragna och borttagna. Tryck på ”Återställ alla nummer” för att lägga tillbaka dem, eller välj ”Nej” för att kunna dra samma nummer igen.");
-              return;
-            }
-            if (count > remainingNow) {
-              showError("Bara " + remainingNow + " nummer kvar i poolen (" + removed.size + " redan dragna och borttagna). Minska antalet, återställ alla nummer eller välj ”Nej”.");
-              countEl.focus(); return;
-            }
-          } else if (uniqueEl.checked && count > rangeSize) {
-            showError("Det går inte att dra " + count + " unika nummer ur intervallet " + min + "–" +
-              max + " (bara " + rangeSize + " tal). Öka intervallet, minska antalet eller stäng av \"Unika nummer\".");
+          var remainingNow = rangeSize - removed.size;
+          if (remainingNow <= 0) {
+            showError("Alla nummer i intervallet " + min + "–" + max + " är borttagna. Tryck på ”Återställ alla nummer” för att lägga tillbaka dem i poolen.");
             return;
           }
+          if (uniqueEl.checked && count > remainingNow) {
+            showError("Det går inte att dra " + count + " unika nummer — bara " + remainingNow +
+              " nummer kvar i poolen" +
+              (removed.size > 0 ? " (" + removed.size + " borttagna)" : "") +
+              ". Minska antalet, öka intervallet, återställ alla nummer eller stäng av \"Unika nummer\".");
+            countEl.focus(); return;
+          }
 
-          var wasRemoveMode = removeMode;
-          var results = wasRemoveMode
-            ? drawFromPool(count, min, max)
-            : drawNumbers(count, min, max, uniqueEl.checked);
+          var results = drawFromPool(count, min, max, uniqueEl.checked);
+          var previewPool = remainingPool(min, max);
           if (sortedEl.checked) results.sort(function (a, b) { return a - b; });
 
           drawing = true;
@@ -869,6 +912,7 @@
           drawBtn.textContent = "🎁 Drar…";
           emptyEl.hidden = true;
           summaryEl.hidden = true;
+          decisionEl.hidden = true;
           actionsEl.hidden = true;
           baublesEl.innerHTML = "";
 
@@ -884,7 +928,7 @@
               ball.textContent = results[i];
               fitText(ball, results[i]);
             });
-            finishDraw(results, min, max, wasRemoveMode);
+            finishDraw(results, min, max);
             return;
           }
 
@@ -899,7 +943,7 @@
               var elapsed = ts - started;
               if (elapsed < startDelay + rollTime) {
                 if (elapsed >= startDelay) {
-                  var preview = randInt(min, max);
+                  var preview = previewPool[randInt(0, previewPool.length - 1)];
                   ball.textContent = preview;
                   fitText(ball, preview);
                 }
@@ -909,7 +953,7 @@
                 fitText(ball, results[i]);
                 ball.classList.remove("rolling");
                 ball.classList.add("pop");
-                if (i === balls.length - 1) finishDraw(results, min, max, wasRemoveMode);
+                if (i === balls.length - 1) finishDraw(results, min, max);
               }
             }
             requestAnimationFrame(tick);
@@ -937,7 +981,8 @@
           document.body.removeChild(ta);
         }
 
-        document.getElementById("clearBtn").addEventListener("click", function () {
+        clearBtn.addEventListener("click", function () {
+          if (drawing || pendingDecision) return;
           currentResults = [];
           baublesEl.innerHTML = "";
           summaryEl.hidden = true;
@@ -952,7 +997,7 @@
           });
         });
 
-        setRemoveMode(true);
+        renderPool();
       })();
     </script>
   </body>
