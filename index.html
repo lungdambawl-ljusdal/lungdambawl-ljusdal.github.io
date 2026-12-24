@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>2026 Lungdambawl - Ljusdal, Lungdambawl letsong ki khekna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      :root {
+        --pine-950: #071f16;
+        --pine-900: #0a2a1e;
+        --pine-800: #0f3a29;
+        --pine-700: #14503a;
+        --cream: #fdf6e3;
+        --cream-dim: #d9e4d2;
+        --gold: #e9b949;
+        --gold-soft: #f5d67b;
+        --red: #c1272d;
+        --red-bright: #e03a41;
+        --card: rgba(253, 246, 227, 0.06);
+        --card-border: rgba(233, 185, 73, 0.28);
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "Nunito Sans", system-ui, sans-serif;
+        color: var(--cream);
+        background:
+          radial-gradient(1100px 550px at 50% -10%, rgba(233, 185, 73, 0.16), transparent 60%),
+          radial-gradient(900px 600px at 85% 110%, rgba(193, 39, 45, 0.14), transparent 60%),
+          linear-gradient(180deg, var(--pine-900), var(--pine-950) 70%);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+      /* String of Christmas lights */
+      .lights {
+        position: relative; z-index: 2;
+        display: flex; justify-content: space-between;
+        padding: 0 6px; margin-top: -2px;
+        pointer-events: none;
+      }
+      .bulb {
+        width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+        position: relative; flex: none;
+        animation: twinkle 1.6s ease-in-out infinite alternate;
+      }
+      .bulb::before {
+        content: ""; position: absolute; left: 50%; top: -9px;
+        width: 2px; height: 9px; background: rgba(0,0,0,.55); transform: translateX(-50%);
+      }
+      .bulb:nth-child(4n+1) { background: #ff5a5f; box-shadow: 0 0 14px 3px rgba(255,90,95,.75); }
+      .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px 3px rgba(255,209,102,.75); animation-delay: .4s; }
+      .bulb:nth-child(4n+3) { background: #6ee7a0; box-shadow: 0 0 14px 3px rgba(110,231,160,.7); animation-delay: .8s; }
+      .bulb:nth-child(4n+4) { background: #7cc7ff; box-shadow: 0 0 14px 3px rgba(124,199,255,.7); animation-delay: 1.2s; }
+      @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+
+      main {
+        position: relative; z-index: 2;
+        max-width: 880px; margin: 0 auto;
+        padding: 26px 18px 56px;
+      }
+      header { text-align: center; margin-bottom: 26px; }
+      .year-badge {
+        display: inline-block;
+        font-weight: 800; letter-spacing: .22em; font-size: .78rem;
+        color: var(--gold-soft);
+        border: 1px solid var(--card-border);
+        padding: 5px 14px 5px 17px; border-radius: 999px;
+        background: rgba(0,0,0,.22);
+      }
+      h1 {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 6.5vw, 3.4rem);
+        line-height: 1.12;
+        margin: 16px 0 8px;
+        text-wrap: balance;
+      }
+      h1 .place { color: var(--gold-soft); }
+      .subtitle { margin: 0; color: var(--cream-dim); font-size: 1.02rem; }
+      .subtitle strong { color: var(--cream); }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 22px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 24px 50px rgba(0,0,0,.35);
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .field label {
+        display: block; font-weight: 800; font-size: .86rem;
+        letter-spacing: .04em; text-transform: uppercase;
+        color: var(--gold-soft); margin-bottom: 8px;
+      }
+      .stepper {
+        display: flex; align-items: stretch; overflow: hidden;
+        border: 1.5px solid rgba(253,246,227,.25); border-radius: 14px;
+        background: rgba(0,0,0,.28);
+      }
+      .stepper button {
+        flex: none; width: 44px; min-height: 52px;
+        border: 0; background: transparent; color: var(--gold-soft);
+        font-size: 1.35rem; font-weight: 800; cursor: pointer;
+        font-family: inherit;
+      }
+      .stepper button:hover { background: rgba(233,185,73,.14); }
+      .stepper button:active { background: rgba(233,185,73,.28); }
+      .stepper input {
+        flex: 1; min-width: 0; width: 100%;
+        border: 0; background: transparent; color: var(--cream);
+        font: inherit; font-size: 1.35rem; font-weight: 800; text-align: center;
+        padding: 10px 2px; -moz-appearance: textfield; appearance: textfield;
+      }
+      .stepper input::-webkit-outer-spin-button,
+      .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .stepper:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(233,185,73,.25); }
+      .stepper input:focus { outline: none; }
+
+      .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+      .presets span { color: var(--cream-dim); font-size: .9rem; font-weight: 700; margin-right: 2px; }
+      .preset {
+        min-height: 38px; padding: 7px 15px; border-radius: 999px;
+        border: 1.5px solid rgba(253,246,227,.28); background: rgba(0,0,0,.2);
+        color: var(--cream); font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer;
+      }
+      .preset:hover { border-color: var(--gold); color: var(--gold-soft); }
+      .preset.active { background: var(--gold); border-color: var(--gold); color: #3a2a05; }
+
+      .toggles {
+        display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px;
+      }
+      .toggle {
+        display: inline-flex; align-items: center; gap: 10px;
+        cursor: pointer; font-weight: 700; min-height: 40px; user-select: none;
+      }
+      .toggle input {
+        appearance: none; -webkit-appearance: none;
+        width: 50px; height: 28px; border-radius: 999px; flex: none;
+        margin: 0; border: 0; cursor: pointer;
+        background: rgba(253,246,227,.18); position: relative;
+        transition: background .2s;
+      }
+      .toggle input::after {
+        content: ""; position: absolute; top: 3px; left: 3px;
+        width: 22px; height: 22px; border-radius: 50%;
+        background: var(--cream); transition: transform .2s;
+      }
+      .toggle input:checked { background: var(--red); }
+      .toggle input:checked::after { transform: translateX(22px); }
+      .toggle input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(233,185,73,.5); }
+      .toggle input:disabled { cursor: default; }
+
+      /* Ta bort dragna nummer? Ja/Nej */
+      .remove-choice {
+        margin-top: 20px;
+        background: rgba(0,0,0,.22);
+        border: 1px solid rgba(233,185,73,.35);
+        border-radius: 16px;
+        padding: 16px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+      }
+      .remove-label { font-weight: 800; font-size: 1.05rem; }
+      .segmented {
+        display: inline-flex; overflow: hidden;
+        border: 1.5px solid rgba(253,246,227,.3); border-radius: 999px;
+        background: rgba(0,0,0,.28);
+      }
+      .segmented button {
+        min-width: 78px; min-height: 46px; padding: 10px 22px;
+        border: 0; background: transparent; color: var(--cream);
+        font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+      }
+      .segmented button + button { border-left: 1.5px solid rgba(253,246,227,.18); }
+      .segmented button.active { background: var(--gold); color: #3a2a05; }
+      .segmented button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+      .remove-help { flex-basis: 100%; margin: 0; color: var(--cream-dim); font-weight: 600; }
+
+      /* Poolstatus */
+      .pool-status {
+        margin-top: 14px;
+        background: rgba(20,80,58,.35);
+        border: 1px solid rgba(110,231,160,.35);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .pool-row {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 10px 16px;
+      }
+      .pool-text { margin: 0; font-weight: 700; }
+      .pool-text strong { color: var(--gold-soft); }
+      .reset-btn {
+        min-height: 42px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--gold); background: rgba(233,185,73,.14);
+        color: var(--gold-soft); font: inherit; font-weight: 800;
+      }
+      .reset-btn:hover { background: var(--gold); color: #3a2a05; }
+      .reset-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .removed-wrap { margin-top: 12px; }
+      .removed-label {
+        display: block; color: var(--cream-dim);
+        font-size: .88rem; font-weight: 700; margin-bottom: 8px;
+      }
+      .chips {
+        display: flex; flex-wrap: wrap; gap: 7px;
+        max-height: 132px; overflow-y: auto; padding: 2px;
+      }
+      .chip {
+        min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid rgba(253,246,227,.35); background: rgba(193,39,45,.35);
+        color: var(--cream); font: inherit; font-weight: 800;
+      }
+      .chip:hover { border-color: var(--gold); color: var(--gold-soft); }
+      .chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .pool-notice {
+        margin: 14px 0 0;
+        background: rgba(233,185,73,.16); border: 1px solid rgba(233,185,73,.55);
+        color: #ffe9b0; border-radius: 12px; padding: 11px 15px; font-weight: 700;
+      }
+      .toggle.disabled { opacity: .55; cursor: default; }
+      .toggle-note { font-size: .85rem; color: var(--cream-dim); font-weight: 600; }
+      .preset:disabled, .stepper button:disabled,
+      .segmented button:disabled, .reset-btn:disabled { opacity: .55; cursor: default; }
+      .stepper input:disabled { -webkit-text-fill-color: var(--cream); opacity: .7; }
+
+      .error {
+        display: none; margin-top: 16px;
+        background: rgba(193,39,45,.18); border: 1px solid rgba(224,58,65,.6);
+        color: #ffd9da; border-radius: 12px; padding: 12px 16px; font-weight: 700;
+      }
+      .error.show { display: block; }
+
+      .draw-btn {
+        display: block; width: 100%; margin-top: 20px;
+        min-height: 64px; border: 0; border-radius: 16px; cursor: pointer;
+        font: inherit; font-size: 1.3rem; font-weight: 800; letter-spacing: .02em;
+        color: #fff8e7;
+        background: linear-gradient(180deg, var(--red-bright), var(--red));
+        box-shadow: 0 10px 26px rgba(193,39,45,.45), inset 0 1px 0 rgba(255,255,255,.35);
+        transition: transform .12s, box-shadow .12s, filter .12s;
+      }
+      .draw-btn:hover { filter: brightness(1.07); }
+      .draw-btn:active { transform: translateY(2px) scale(.995); }
+      .draw-btn:disabled { opacity: .65; cursor: wait; }
+      .draw-btn:focus-visible, .preset:focus-visible, .stepper button:focus-visible,
+      .action-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+      /* Results — baubles */
+      .results-wrap { margin-top: 34px; }
+      .results-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        justify-content: space-between; margin-bottom: 6px;
+      }
+      .results-head h2 {
+        font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
+        font-size: 1.55rem; margin: 0;
+      }
+      .results-actions { display: flex; gap: 8px; }
+      .action-btn {
+        min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid rgba(253,246,227,.3); background: rgba(0,0,0,.22);
+        color: var(--cream); font: inherit; font-weight: 700; font-size: .92rem;
+      }
+      .action-btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+      .empty {
+        text-align: center; color: var(--cream-dim);
+        border: 1.5px dashed rgba(253,246,227,.25); border-radius: 20px;
+        padding: 34px 20px; margin-top: 14px; font-size: 1.02rem;
+      }
+      .empty .tree { font-size: 2rem; display: block; margin-bottom: 8px; }
+      .baubles {
+        display: flex; flex-wrap: wrap; justify-content: center;
+        gap: 26px 20px; margin-top: 26px; padding-top: 8px;
+      }
+      .bauble-slot { text-align: center; width: 104px; }
+      .bauble-slot.big { width: 190px; }
+      .string { width: 2px; height: 26px; margin: 0 auto; background: rgba(253,246,227,.4); }
+      .cap {
+        width: 26px; height: 12px; margin: 0 auto -3px; position: relative; z-index: 1;
+        background: linear-gradient(180deg, var(--gold-soft), #b8860b);
+        border-radius: 4px 4px 2px 2px;
+      }
+      .bauble {
+        width: 104px; height: 104px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 2rem; color: #fff;
+        text-shadow: 0 2px 6px rgba(0,0,0,.35);
+        box-shadow: inset -14px -16px 28px rgba(0,0,0,.35), inset 10px 12px 22px rgba(255,255,255,.28), 0 14px 26px rgba(0,0,0,.4);
+        transform-origin: 50% -30px;
+        animation: sway 3.6s ease-in-out infinite alternate;
+        word-break: break-all; padding: 8px;
+      }
+      .bauble-slot.big .bauble { width: 190px; height: 190px; font-size: 4.2rem; }
+      .bauble.long { font-size: 1.45rem; }
+      .bauble-slot.big .bauble.long { font-size: 3rem; }
+      .bauble.rolling { animation: none; filter: saturate(.75); }
+      .bauble.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1), sway 3.6s ease-in-out .45s infinite alternate; }
+      @keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+      @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+      .bauble.c0 { background: radial-gradient(circle at 32% 28%, #ff8a8e, var(--red) 62%, #7d1218); }
+      .bauble.c1 { background: radial-gradient(circle at 32% 28%, #ffe29a, #d9a520 62%, #8a6408); }
+      .bauble.c2 { background: radial-gradient(circle at 32% 28%, #8fe3b0, #1e7a46 62%, #0d4a28); }
+      .bauble.c3 { background: radial-gradient(circle at 32% 28%, #a5d8ff, #2b6cb0 62%, #173f68); }
+      .bauble.c4 { background: radial-gradient(circle at 32% 28%, #e3b8ff, #7b3fa0 62%, #4a2166); }
+      .order {
+        margin-top: 10px; font-size: .82rem; font-weight: 800;
+        letter-spacing: .08em; text-transform: uppercase; color: var(--cream-dim);
+      }
+      .summary { text-align: center; color: var(--cream-dim); margin: 24px 0 0; font-weight: 600; }
+      .summary strong { color: var(--gold-soft); }
+
+      .history { margin-top: 40px; }
+      .history h2 {
+        font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
+        font-size: 1.3rem; margin: 0 0 12px; color: var(--cream-dim);
+      }
+      .history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .history li {
+        background: rgba(0,0,0,.22); border: 1px solid rgba(253,246,227,.12);
+        border-radius: 12px; padding: 10px 16px;
+        display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between;
+        font-weight: 700;
+      }
+      .history .when { color: var(--cream-dim); font-weight: 600; font-size: .9rem; }
+
+      footer {
+        text-align: center; color: var(--cream-dim); margin-top: 44px;
+        font-size: .95rem;
+      }
+      footer .star { color: var(--gold); }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+
+      @media (max-width: 620px) {
+        .controls { grid-template-columns: 1fr 1fr; }
+        .field.count { grid-column: 1 / -1; }
+        .panel { padding: 18px 16px; }
+        .bauble-slot { width: 92px; }
+        .bauble { width: 92px; height: 92px; font-size: 1.8rem; }
+        .bauble.long { font-size: 1.3rem; }
+        .bauble-slot.big { width: 170px; }
+        .bauble-slot.big .bauble { width: 170px; height: 170px; font-size: 3.6rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bauble, .bulb { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <main>
+      <header>
+        <span class="year-badge">★ 2026 ★</span>
+        <h1>Lungdambawl <span class="place">– Ljusdal</span><br />Lungdambawl letsong ki khekna</h1>
+        <p class="subtitle">Dra <strong>slumpmässiga nummer</strong> till julklappsutbytet — välj antal, intervall och om dragna nummer ska tas bort, och låt julkulorna avgöra.</p>
+      </header>
+
+      <section class="panel" aria-label="Inställningar för dragningen">
+        <div class="controls">
+          <div class="field count">
+            <label for="count">Antal nummer</label>
+            <div class="stepper">
+              <button type="button" data-step="count:-1" aria-label="Minska antal">−</button>
+              <input id="count" type="number" inputmode="numeric" value="1" min="1" max="500" />
+              <button type="button" data-step="count:1" aria-label="Öka antal">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="min">Från</label>
+            <div class="stepper">
+              <button type="button" data-step="min:-1" aria-label="Minska från-värde">−</button>
+              <input id="min" type="number" inputmode="numeric" value="1" />
+              <button type="button" data-step="min:1" aria-label="Öka från-värde">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="max">Till</label>
+            <div class="stepper">
+              <button type="button" data-step="max:-1" aria-label="Minska till-värde">−</button>
+              <input id="max" type="number" inputmode="numeric" value="100" />
+              <button type="button" data-step="max:1" aria-label="Öka till-värde">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="presets" aria-label="Snabbval för intervall">
+          <span>Intervall:</span>
+          <button type="button" class="preset" data-range="1:10">1–10</button>
+          <button type="button" class="preset" data-range="1:50">1–50</button>
+          <button type="button" class="preset active" data-range="1:100">1–100</button>
+          <button type="button" class="preset" data-range="1:1000">1–1000</button>
+        </div>
+
+        <div class="remove-choice">
+          <span class="remove-label" id="removeLabel">Ska det dragna numret tas bort?</span>
+          <div class="segmented" role="group" aria-labelledby="removeLabel">
+            <button type="button" id="removeYes" class="active" aria-pressed="true">Ja</button>
+            <button type="button" id="removeNo" aria-pressed="false">Nej</button>
+          </div>
+          <p class="remove-help" id="removeHelp">Ja: det dragna numret tas bort ur poolen och kan inte komma igen — förrän du återställer alla nummer.</p>
+        </div>
+
+        <div class="pool-status" id="poolStatus">
+          <div class="pool-row">
+            <p class="pool-text" id="poolText">Kvar att dra: <strong>100</strong> av 100 nummer</p>
+            <button type="button" class="reset-btn" id="resetPool" hidden>Återställ alla nummer</button>
+          </div>
+          <div class="removed-wrap" id="removedWrap" hidden>
+            <span class="removed-label">Borttagna nummer — tryck på ett nummer för att lägga tillbaka det i poolen:</span>
+            <div class="chips" id="removedChips"></div>
+          </div>
+        </div>
+        <p class="pool-notice" id="poolNotice" role="status" hidden></p>
+
+        <div class="toggles">
+          <label class="toggle" id="uniqueLabel">
+            <input type="checkbox" id="unique" checked />
+            Unika nummer (inga upprepningar)
+            <span class="toggle-note" id="uniqueNote" hidden>— alltid på när dragna nummer tas bort</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="sorted" />
+            Sortera resultatet
+          </label>
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+
+        <button type="button" class="draw-btn" id="draw">🎄 &nbsp;Dra nummer</button>
+      </section>
+
+      <section class="results-wrap" aria-label="Resultat">
+        <div class="results-head">
+          <h2>Dragna nummer</h2>
+          <div class="results-actions" id="resultsActions" hidden>
+            <button type="button" class="action-btn" id="copyBtn">Kopiera</button>
+            <button type="button" class="action-btn" id="clearBtn">Rensa resultat</button>
+          </div>
+        </div>
+        <div class="empty" id="empty">
+          <span class="tree" aria-hidden="true">🎁</span>
+          Inga nummer dragna ännu. Ställ in antal och intervall ovan och tryck på <strong>Dra nummer</strong>.
+        </div>
+        <div class="baubles" id="baubles"></div>
+        <p class="summary" id="summary" hidden></p>
+        <p class="sr-only" id="liveResult" aria-live="polite"></p>
+      </section>
+
+      <section class="history" id="historyWrap" hidden>
+        <h2>Tidigare dragningar</h2>
+        <ul id="historyList"></ul>
+      </section>
+
+      <footer>
+        <span class="star">★</span> God jul och lycka till med julklappsutbytet! <span class="star">★</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Christmas lights ---------- */
+        var lights = document.getElementById("lights");
+        function buildLights() {
+          lights.innerHTML = "";
+          var n = Math.max(10, Math.floor(window.innerWidth / 46));
+          for (var i = 0; i < n; i++) {
+            var b = document.createElement("span");
+            b.className = "bulb";
+            lights.appendChild(b);
+          }
+        }
+        buildLights();
+        window.addEventListener("resize", buildLights);
+
+        /* ---------- Snow ---------- */
+        var canvas = document.getElementById("snow");
+        var ctx = canvas.getContext("2d");
+        var flakes = [];
+        function sizeSnow() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          var count = Math.min(160, Math.floor(window.innerWidth / 9));
+          flakes = [];
+          for (var i = 0; i < count; i++) {
+            flakes.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              r: 0.8 + Math.random() * 2.4,
+              speed: 0.35 + Math.random() * 0.9,
+              drift: Math.random() * Math.PI * 2,
+              driftSpeed: 0.004 + Math.random() * 0.01,
+              alpha: 0.35 + Math.random() * 0.6
+            });
+          }
+        }
+        function drawSnow() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#ffffff";
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.speed;
+            f.drift += f.driftSpeed;
+            f.x += Math.sin(f.drift) * 0.5;
+            if (f.y > canvas.height + 4) { f.y = -4; f.x = Math.random() * canvas.width; }
+            if (f.x > canvas.width + 4) f.x = -4;
+            if (f.x < -4) f.x = canvas.width + 4;
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(drawSnow);
+        }
+        sizeSnow();
+        window.addEventListener("resize", sizeSnow);
+        if (!reducedMotion) requestAnimationFrame(drawSnow);
+
+        /* ---------- Controls ---------- */
+        var countEl = document.getElementById("count");
+        var minEl = document.getElementById("min");
+        var maxEl = document.getElementById("max");
+        var uniqueEl = document.getElementById("unique");
+        var sortedEl = document.getElementById("sorted");
+        var errorEl = document.getElementById("error");
+        var drawBtn = document.getElementById("draw");
+        var baublesEl = document.getElementById("baubles");
+        var emptyEl = document.getElementById("empty");
+        var summaryEl = document.getElementById("summary");
+        var actionsEl = document.getElementById("resultsActions");
+        var liveEl = document.getElementById("liveResult");
+        var historyWrap = document.getElementById("historyWrap");
+        var historyList = document.getElementById("historyList");
+
+        var currentResults = [];
+        var drawing = false;
+
+        /* ---------- Pool: borttagna nummer ---------- */
+        var removeYesBtn = document.getElementById("removeYes");
+        var removeNoBtn = document.getElementById("removeNo");
+        var removeHelpEl = document.getElementById("removeHelp");
+        var poolStatusEl = document.getElementById("poolStatus");
+        var poolTextEl = document.getElementById("poolText");
+        var removedWrapEl = document.getElementById("removedWrap");
+        var removedChipsEl = document.getElementById("removedChips");
+        var resetPoolBtn = document.getElementById("resetPool");
+        var poolNoticeEl = document.getElementById("poolNotice");
+        var uniqueLabel = document.getElementById("uniqueLabel");
+        var uniqueNote = document.getElementById("uniqueNote");
+        var removed = new Set();
+        var removeMode = false; // slås på (Ja) vid start nedan
+        var prevUnique = true;
+        var poolMin = readInt(minEl, 1);
+        var poolMax = readInt(maxEl, 100);
+        if (poolMin > poolMax) { var poolTmp = poolMin; poolMin = poolMax; poolMax = poolTmp; }
+
+        function readInt(el, fallback) {
+          var v = parseInt(el.value, 10);
+          return isNaN(v) ? fallback : v;
+        }
+
+        var stepperBtns = document.querySelectorAll("[data-step]");
+        stepperBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var parts = btn.getAttribute("data-step").split(":");
+            var el = document.getElementById(parts[0]);
+            var delta = parseInt(parts[1], 10);
+            var v = readInt(el, 0) + delta;
+            if (parts[0] === "count") v = Math.max(1, Math.min(500, v));
+            el.value = v;
+            syncPresets();
+            onIntervalChanged();
+          });
+        });
+
+        var presetBtns = document.querySelectorAll(".preset");
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var parts = btn.getAttribute("data-range").split(":");
+            minEl.value = parts[0];
+            maxEl.value = parts[1];
+            syncPresets();
+            onIntervalChanged();
+          });
+        });
+        function syncPresets() {
+          presetBtns.forEach(function (btn) {
+            var parts = btn.getAttribute("data-range").split(":");
+            btn.classList.toggle("active",
+              readInt(minEl, NaN) === parseInt(parts[0], 10) &&
+              readInt(maxEl, NaN) === parseInt(parts[1], 10));
+          });
+        }
+        [minEl, maxEl].forEach(function (el) {
+          el.addEventListener("input", function () {
+            syncPresets();
+            onIntervalChanged();
+          });
+        });
+
+        /* ---------- Random (crypto-based, unbiased) ---------- */
+        function randInt(min, max) {
+          var range = max - min + 1;
+          var limit = Math.floor(4294967296 / range) * range;
+          var buf = new Uint32Array(1);
+          do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+          return min + (buf[0] % range);
+        }
+        function drawNumbers(count, min, max, unique) {
+          var out = [];
+          if (unique) {
+            var pool = [];
+            for (var v = min; v <= max; v++) pool.push(v);
+            for (var i = 0; i < count; i++) {
+              var j = randInt(i, pool.length - 1);
+              var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+              out.push(pool[i]);
+            }
+          } else {
+            for (var k = 0; k < count; k++) out.push(randInt(min, max));
+          }
+          return out;
+        }
+        function drawFromPool(count, min, max) {
+          var pool = [];
+          for (var v = min; v <= max; v++) {
+            if (!removed.has(v)) pool.push(v);
+          }
+          var out = [];
+          for (var i = 0; i < count; i++) {
+            var j = randInt(i, pool.length - 1);
+            var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+            out.push(pool[i]);
+          }
+          return out;
+        }
+
+        function showError(msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.add("show");
+        }
+        function hideError() { errorEl.classList.remove("show"); }
+
+        function makeBauble(index, big) {
+          var slot = document.createElement("div");
+          slot.className = "bauble-slot" + (big ? " big" : "");
+          var string = document.createElement("div"); string.className = "string";
+          var cap = document.createElement("div"); cap.className = "cap";
+          var ball = document.createElement("div");
+          ball.className = "bauble c" + (index % 5);
+          ball.textContent = "?";
+          var order = document.createElement("div");
+          order.className = "order";
+          order.textContent = "Nr " + (index + 1);
+          slot.appendChild(string);
+          slot.appendChild(cap);
+          slot.appendChild(ball);
+          slot.appendChild(order);
+          return { slot: slot, ball: ball };
+        }
+
+        function fitText(ball, value) {
+          ball.classList.toggle("long", String(value).length >= 4);
+        }
+
+        function showNotice(msg) {
+          poolNoticeEl.textContent = msg;
+          poolNoticeEl.hidden = false;
+        }
+        function hideNotice() { poolNoticeEl.hidden = true; }
+
+        function onIntervalChanged() {
+          var lo = readInt(minEl, NaN);
+          var hi = readInt(maxEl, NaN);
+          if (isNaN(lo) || isNaN(hi)) return;
+          if (lo > hi) { var t = lo; lo = hi; hi = t; }
+          if (lo === poolMin && hi === poolMax) { renderPool(); return; }
+          var hadRemoved = removed.size;
+          removed.clear();
+          poolMin = lo;
+          poolMax = hi;
+          if (hadRemoved > 0) {
+            showNotice("Intervallet ändrades — alla nummer har återställts i poolen, så tidigare dragna nummer kan dras igen.");
+          }
+          renderPool();
+        }
+
+        function setRemoveMode(on) {
+          if (on && !removeMode) prevUnique = uniqueEl.checked;
+          removeMode = on;
+          removeYesBtn.classList.toggle("active", on);
+          removeNoBtn.classList.toggle("active", !on);
+          removeYesBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          removeNoBtn.setAttribute("aria-pressed", on ? "false" : "true");
+          removeHelpEl.textContent = on
+            ? "Ja: det dragna numret tas bort ur poolen och kan inte komma igen — förrän du återställer alla nummer."
+            : "Nej: det dragna numret stannar kvar i poolen och kan komma igen vid nästa dragning.";
+          uniqueEl.checked = on ? true : prevUnique;
+          uniqueEl.disabled = on || drawing;
+          uniqueLabel.classList.toggle("disabled", on);
+          uniqueNote.hidden = !on;
+          hideError();
+          renderPool();
+        }
+        removeYesBtn.addEventListener("click", function () { if (!drawing) setRemoveMode(true); });
+        removeNoBtn.addEventListener("click", function () { if (!drawing) setRemoveMode(false); });
+
+        function setControlsDisabled(disabled) {
+          [countEl, minEl, maxEl, sortedEl, removeYesBtn, removeNoBtn, resetPoolBtn].forEach(function (el) {
+            el.disabled = disabled;
+          });
+          stepperBtns.forEach(function (btn) { btn.disabled = disabled; });
+          presetBtns.forEach(function (btn) { btn.disabled = disabled; });
+          uniqueEl.disabled = disabled || removeMode;
+        }
+
+        function renderPool() {
+          var total = poolMax - poolMin + 1;
+          var removedCount = removed.size;
+          var remaining = total - removedCount;
+          var show = removeMode || removedCount > 0;
+          poolStatusEl.hidden = !show;
+          if (!show) return;
+          if (removeMode) {
+            poolTextEl.innerHTML = remaining > 0
+              ? "Kvar att dra: <strong>" + remaining + "</strong> av " + total + " nummer" +
+                (removedCount > 0 ? " · <strong>" + removedCount + "</strong> borttagna" : "")
+              : "<strong>Alla " + total + " nummer är dragna!</strong> Återställ poolen för att kunna dra igen.";
+          } else {
+            poolTextEl.innerHTML = "Du har valt <strong>Nej</strong> — samma nummer kan dras igen. " +
+              "<strong>" + removedCount + "</strong> nummer är ändå markerade som borttagna " +
+              "och utesluts igen om du väljer <strong>Ja</strong>.";
+          }
+          removedChipsEl.innerHTML = "";
+          var sortedRemoved = [];
+          removed.forEach(function (n) { sortedRemoved.push(n); });
+          sortedRemoved.sort(function (a, b) { return a - b; });
+          sortedRemoved.forEach(function (n) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip";
+            chip.innerHTML = n + ' <span aria-hidden="true">×</span>';
+            chip.setAttribute("aria-label", "Lägg tillbaka nummer " + n + " i poolen");
+            chip.title = "Lägg tillbaka nummer " + n;
+            chip.addEventListener("click", function () {
+              if (drawing) return;
+              removed.delete(n);
+              hideNotice();
+              renderPool();
+            });
+            removedChipsEl.appendChild(chip);
+          });
+          removedWrapEl.hidden = removedCount === 0;
+          resetPoolBtn.hidden = removedCount === 0;
+        }
+
+        resetPoolBtn.addEventListener("click", function () {
+          if (drawing || removed.size === 0) return;
+          removed.clear();
+          renderPool();
+          showNotice("Alla nummer är tillbaka i poolen — nu kan de dras igen.");
+        });
+
+        function finishDraw(results, min, max, wasRemoveMode) {
+          currentResults = results;
+          drawing = false;
+          drawBtn.disabled = false;
+          setControlsDisabled(false);
+          drawBtn.innerHTML = "🎄 &nbsp;Dra igen";
+          if (wasRemoveMode) {
+            results.forEach(function (n) { removed.add(n); });
+          }
+          var remainingAfter = (max - min + 1) - removed.size;
+          actionsEl.hidden = false;
+          summaryEl.hidden = false;
+          summaryEl.innerHTML =
+            "<strong>" + results.length + "</strong> " +
+            (results.length === 1 ? "nummer" : "nummer") +
+            " dragna ur intervallet <strong>" + min + "–" + max + "</strong>: " +
+            results.join(", ") +
+            (wasRemoveMode
+              ? (remainingAfter > 0
+                  ? " · <strong>" + remainingAfter + "</strong> nummer kvar i poolen"
+                  : " · <strong>Alla nummer är nu dragna!</strong>")
+              : "");
+          liveEl.textContent = "Dragna nummer: " + results.join(", ") +
+            (wasRemoveMode ? ". " + remainingAfter + " nummer kvar i poolen." : "");
+          renderPool();
+
+          var li = document.createElement("li");
+          var nums = document.createElement("span");
+          nums.textContent = results.join(", ");
+          var when = document.createElement("span");
+          when.className = "when";
+          var now = new Date();
+          when.textContent = now.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
+            " · " + min + "–" + max;
+          li.appendChild(nums);
+          li.appendChild(when);
+          historyList.insertBefore(li, historyList.firstChild);
+          historyWrap.hidden = false;
+        }
+
+        drawBtn.addEventListener("click", function () {
+          if (drawing) return;
+          hideError();
+          var count = readInt(countEl, NaN);
+          var min = readInt(minEl, NaN);
+          var max = readInt(maxEl, NaN);
+
+          if (isNaN(count) || count < 1) { showError("Ange hur många nummer som ska dras (minst 1)."); countEl.focus(); return; }
+          if (count > 500) { showError("Max 500 nummer åt gången."); countEl.focus(); return; }
+          if (isNaN(min) || isNaN(max)) { showError("Ange ett intervall med både från- och till-värde."); return; }
+          if (min > max) {
+            var t = min; min = max; max = t;
+            minEl.value = min; maxEl.value = max; syncPresets();
+          }
+          var rangeSize = max - min + 1;
+          if (rangeSize > 1000000) { showError("Intervallet är för stort (max 1 000 000 tal)."); return; }
+          if (removeMode) {
+            var remainingNow = rangeSize - removed.size;
+            if (remainingNow <= 0) {
+              showError("Alla nummer i intervallet " + min + "–" + max + " är redan dragna och borttagna. Tryck på ”Återställ alla nummer” för att lägga tillbaka dem, eller välj ”Nej” för att kunna dra samma nummer igen.");
+              return;
+            }
+            if (count > remainingNow) {
+              showError("Bara " + remainingNow + " nummer kvar i poolen (" + removed.size + " redan dragna och borttagna). Minska antalet, återställ alla nummer eller välj ”Nej”.");
+              countEl.focus(); return;
+            }
+          } else if (uniqueEl.checked && count > rangeSize) {
+            showError("Det går inte att dra " + count + " unika nummer ur intervallet " + min + "–" +
+              max + " (bara " + rangeSize + " tal). Öka intervallet, minska antalet eller stäng av \"Unika nummer\".");
+            return;
+          }
+
+          var wasRemoveMode = removeMode;
+          var results = wasRemoveMode
+            ? drawFromPool(count, min, max)
+            : drawNumbers(count, min, max, uniqueEl.checked);
+          if (sortedEl.checked) results.sort(function (a, b) { return a - b; });
+
+          drawing = true;
+          hideNotice();
+          setControlsDisabled(true);
+          drawBtn.disabled = true;
+          drawBtn.textContent = "🎁 Drar…";
+          emptyEl.hidden = true;
+          summaryEl.hidden = true;
+          actionsEl.hidden = true;
+          baublesEl.innerHTML = "";
+
+          var big = count === 1;
+          var balls = results.map(function (_, i) {
+            var b = makeBauble(i, big);
+            baublesEl.appendChild(b.slot);
+            return b.ball;
+          });
+
+          if (reducedMotion) {
+            balls.forEach(function (ball, i) {
+              ball.textContent = results[i];
+              fitText(ball, results[i]);
+            });
+            finishDraw(results, min, max, wasRemoveMode);
+            return;
+          }
+
+          var stagger = count > 30 ? 25 : count > 12 ? 60 : 140;
+          var rollTime = 650;
+          balls.forEach(function (ball, i) {
+            ball.classList.add("rolling");
+            var startDelay = i * stagger;
+            var started = null;
+            function tick(ts) {
+              if (started === null) started = ts;
+              var elapsed = ts - started;
+              if (elapsed < startDelay + rollTime) {
+                if (elapsed >= startDelay) {
+                  var preview = randInt(min, max);
+                  ball.textContent = preview;
+                  fitText(ball, preview);
+                }
+                requestAnimationFrame(tick);
+              } else {
+                ball.textContent = results[i];
+                fitText(ball, results[i]);
+                ball.classList.remove("rolling");
+                ball.classList.add("pop");
+                if (i === balls.length - 1) finishDraw(results, min, max, wasRemoveMode);
+              }
+            }
+            requestAnimationFrame(tick);
+          });
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          var btn = this;
+          var text = currentResults.join(", ");
+          function done() {
+            btn.textContent = "Kopierat ✓";
+            setTimeout(function () { btn.textContent = "Kopiera"; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        });
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+        }
+
+        document.getElementById("clearBtn").addEventListener("click", function () {
+          currentResults = [];
+          baublesEl.innerHTML = "";
+          summaryEl.hidden = true;
+          actionsEl.hidden = true;
+          emptyEl.hidden = false;
+          drawBtn.innerHTML = "🎄 &nbsp;Dra nummer";
+        });
+
+        [countEl, minEl, maxEl].forEach(function (el) {
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); drawBtn.click(); }
+          });
+        });
+
+        setRemoveMode(true);
+      })();
+    </script>
+  </body>
+</html>
